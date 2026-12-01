@@ -714,6 +714,20 @@ async def handle_symptoms(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     log_interaction(user.id, user.username or user.first_name, user_text, response_text)
     await update.message.reply_markdown(response_text)
+    log_interaction(user.id, user.username or user.first_name, user_text, response_text)
+    await update.message.reply_markdown(response_text)
+
+async def error_handler(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:
+    logging.error("Exception while handling an update:", exc_info=context.error)
+    if isinstance(update, Update) and update.effective_message:
+        try:
+            await update.effective_message.reply_text(
+                "Sorry, something went wrong while processing your message. Please try again in a moment."
+            )
+        except Exception:
+            pass
+
+# --- TINY HTTP SERVER FOR RENDER WEB SERVICE HEALTH CHECKS ---
 
 # --- TINY HTTP SERVER FOR RENDER WEB SERVICE HEALTH CHECKS ---
 class HealthHandler(BaseHTTPRequestHandler):
@@ -750,6 +764,6 @@ if __name__ == "__main__":
 
     app.add_handler(CommandHandler("start", start))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_symptoms))
-
+    app.add_error_handler(error_handler)
     print("Human-like Pharmacy Bot is running via polling with health server...")
     app.run_polling()

@@ -26,7 +26,7 @@ GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 
 if not TELEGRAM_TOKEN:
-    raise ValueError("❌ ERROR: TELEGRAM_TOKEN is missing from your environment variables!")
+    raise ValueError("ERROR: TELEGRAM_TOKEN is missing from your environment variables!")
 
 # Enable logging
 logging.basicConfig(
@@ -58,9 +58,9 @@ SYMPTOM_DB = {
             "fever after travelling", "fever with body weakness", "fever with headache",
             "fever with joint pain", "fever with muscle pain"
         ],
-        "condition": "Suspected Malaria / Febrile Illness",
+        "condition": "Possible Malaria / Febrile Illness",
         "otc_drugs": [
-            "Artemether-Lumefantrine (ACT - confirm with RDT/microscopy test first)",
+            "Artemether-Lumefantrine (ACT - confirm with RDT or blood test first when possible)",
             "Paracetamol (500mg - 1000mg for fever and body aches)",
             "Oral Rehydration Salts (ORS) & Vitamin C"
         ],
@@ -68,7 +68,8 @@ SYMPTOM_DB = {
     },
     "jedi": {
         "keywords": [
-            "jedi", "jedi-jedi", "jedi jedi", "jeidi", "jeidi-jeidi", "jeidi jeidi", "jedi piles", "pile", "piles",
+            "jedi", "jedi-jedi", "jedi jedi", "jeidi", "jeidi-jeidi", "jeidi jeidi",
+            "jedy", "jedijedi", "jedi piles", "pile", "piles",
             "hemorrhoid", "hemorrhoids", "haemorrhoids", "anal pain",
             "anal itching", "anal swelling", "anal burning after passing stool",
             "anal pain when sitting", "anal pain during wiping",
@@ -80,11 +81,11 @@ SYMPTOM_DB = {
             "constipation with bloating", "constipation with abdominal pain",
             "constipation lasting several days"
         ],
-        "condition": "Hemorrhoids (Jedi / Pile) & Constipation",
+        "condition": "Possible Hemorrhoids (Jedi / Pile) or Constipation",
         "otc_drugs": [
-            "Soothing hemorrhoid cream or suppositories (e.g., hydrocortisone/bismuth/zinc oxide)",
+            "Soothing hemorrhoid cream or suppositories (e.g., hydrocortisone, bismuth, or zinc oxide)",
             "Lactulose syrup or Bisacodyl (short-term constipation relief)",
-            "Psyllium husk / dietary fiber supplements"
+            "Psyllium husk or dietary fiber supplements"
         ],
         "advice": "Drink plenty of water, eat high-fiber foods (fruits, vegetables, whole grains, legumes), avoid straining during bowel movements, and take warm sitz baths for comfort."
     },
@@ -121,13 +122,13 @@ SYMPTOM_DB = {
             "repeatedly forgetting things", "feeling mentally slow",
             "difficulty finding words", "poor concentration"
         ],
-        "condition": "Headache / Neurological or Vestibular Discomfort",
+        "condition": "Possible Headache or Neurological / Dizziness Symptoms",
         "otc_drugs": [
             "Paracetamol (500mg - 1000mg)",
             "Ibuprofen (200mg - 400mg with food)",
-            "Meclizine or Dimenhydrinate (for mild motion/vestibular dizziness, if appropriate)"
+            "Meclizine or Dimenhydrinate (for mild motion or vestibular dizziness, if appropriate)"
         ],
-        "advice": "Rest in a quiet, dimly lit room, drink water, limit screen strain, and stand up slowly from sitting or lying positions. Seek urgent care for sudden severe headache, confusion, or focal weakness."
+        "advice": "Rest in a quiet, dimly lit room, drink water, limit screen strain, and stand up slowly from sitting or lying positions. Seek urgent care for sudden severe headache, confusion, or weakness."
     },
     "eye": {
         "keywords": [
@@ -152,10 +153,10 @@ SYMPTOM_DB = {
             "red spot in the white of the eye",
             "discomfort when wearing contact lenses", "difficulty opening the eyes"
         ],
-        "condition": "Eye Irritation / Dryness or Allergic Strain",
+        "condition": "Possible Eye Irritation, Dryness or Allergic Strain",
         "otc_drugs": [
             "Preservative-free lubricating artificial tears",
-            "Antihistamine eye drops (for itchy/allergic eyes)",
+            "Antihistamine eye drops (for itchy or allergic eyes)",
             "Sterile saline eye rinse"
         ],
         "advice": "Avoid rubbing your eyes, remove contact lenses until evaluated, rest from screens, and use a clean cool or warm compress. See an eye specialist promptly for vision changes, severe eye pain, or thick pus."
@@ -203,13 +204,13 @@ SYMPTOM_DB = {
             "throat pain in the morning", "throat pain at night",
             "neck gland swelling"
         ],
-        "condition": "Catarrh / Ear, Nose & Throat Irritation",
+        "condition": "Possible Catarrh or Ear, Nose & Throat Irritation",
         "otc_drugs": [
-            "Cetirizine (10mg) or Loratadine (10mg) for allergy/catarrh",
+            "Cetirizine (10mg) or Loratadine (10mg) for allergy or catarrh",
             "Saline nasal spray or short-term decongestant spray (max 3-5 days)",
-            "Throat lozenges or warm salt-water gargle; Paracetamol/Ibuprofen for throat/ear pain"
+            "Throat lozenges or warm salt-water gargle; Paracetamol or Ibuprofen for throat or ear pain"
         ],
-        "advice": "Stay well-hydrated, use warm steam inhalation for nasal/sinus congestion, rest your voice if hoarse, and never insert cotton swabs or sharp objects deep into the ear canal."
+        "advice": "Stay well-hydrated, use warm steam inhalation for nasal or sinus congestion, rest your voice if hoarse, and never insert cotton swabs or sharp objects deep into the ear canal."
     },
     "respiratory": {
         "keywords": [
@@ -245,10 +246,10 @@ SYMPTOM_DB = {
             "brown-coloured phlegm", "rust-coloured phlegm",
             "frothy sputum", "foul-smelling sputum", "repeated throat clearing"
         ],
-        "condition": "Cough / Mild Respiratory or Chest Congestion",
+        "condition": "Possible Cough or Mild Respiratory / Chest Congestion",
         "otc_drugs": [
             "Dextromethorphan (for dry cough) or Guaifenesin / Bromhexine (for chesty mucus)",
-            "Soothing honey/herbal cough syrup or lozenges",
+            "Soothing honey or herbal cough syrup or lozenges",
             "Warm fluids and steam inhalation"
         ],
         "advice": "Drink warm liquids, avoid smoke, dust, and cold air triggers, and rest. Seek immediate medical care if you experience severe breathlessness, chest pain, or wheezing at rest."
@@ -291,11 +292,11 @@ SYMPTOM_DB = {
             "alternating diarrhoea and constipation",
             "feeling of fullness after eating", "early satiety"
         ],
-        "condition": "Stomach Upset / Indigestion, Reflux or Diarrhoea",
+        "condition": "Possible Stomach Upset, Indigestion, Reflux or Diarrhoea",
         "otc_drugs": [
-            "Antacid tablets/suspension or Omeprazole (for heartburn/acidity/reflux)",
-            "Simethicone (for gas/bloating) or Hyoscine (for mild cramps)",
-            "Oral Rehydration Salts (ORS) & Zinc (for loose stool/diarrhoea)"
+            "Antacid tablets or suspension or Omeprazole (for heartburn, acidity, or reflux)",
+            "Simethicone (for gas or bloating) or Hyoscine (for mild cramps)",
+            "Oral Rehydration Salts (ORS) & Zinc (for loose stool or diarrhoea)"
         ],
         "advice": "Sip ORS or water steadily if you have loose stool or vomiting, eat bland foods (rice, bananas, toast), and avoid spicy, fatty, or acidic meals. Get prompt medical care for high fever, persistent vomiting, or severe localized abdominal pain."
     },
@@ -311,13 +312,13 @@ SYMPTOM_DB = {
             "orange stool", "undigested food in stool",
             "excessive mucus after bowel movement"
         ],
-        "condition": "Bowel Habit or Stool Changes",
+        "condition": "Possible Bowel Habit or Stool Changes",
         "otc_drugs": [
             "Oral Rehydration Salts (ORS) if stools are watery or frequent",
-            "Simethicone (for excess gas/flatulence)",
-            "Fiber/hydration support if stools are irregular"
+            "Simethicone (for excess gas or flatulence)",
+            "Fiber and hydration support if stools are irregular"
         ],
-        "advice": "Stay hydrated and note any foods or medications that precede changes. Seek medical evaluation for persistent stool changes, pale/clay stools, fever, or any blood in stool."
+        "advice": "Stay hydrated and note any foods or medications that precede changes. Seek medical evaluation for persistent stool changes, pale or clay stools, fever, or any blood in stool."
     },
     "general_body": {
         "keywords": [
@@ -347,10 +348,10 @@ SYMPTOM_DB = {
             "feeling weak after illness", "general body heaviness",
             "body aches after waking", "body aches after exercise"
         ],
-        "condition": "Fever / Fatigue or General Body Symptoms",
+        "condition": "Possible Fever, Fatigue or General Body Symptoms",
         "otc_drugs": [
             "Paracetamol (500mg - 1000mg for fever and body aches)",
-            "Oral Rehydration Salts (ORS) or electrolyte fluids (for dehydration/sweating)"
+            "Oral Rehydration Salts (ORS) or electrolyte fluids (for dehydration or sweating)"
         ],
         "advice": "Rest, drink plenty of fluids, wear light breathable clothing, and monitor your temperature. Seek medical care if fever persists, spikes high, or comes with severe symptoms."
     },
@@ -394,11 +395,11 @@ SYMPTOM_DB = {
             "nail pain", "swelling around the nail", "ingrown toenail pain",
             "nail colour changes", "nail ridges", "nail breakage"
         ],
-        "condition": "Skin, Scalp, Nail or Allergic Irritation",
+        "condition": "Possible Skin, Scalp, Nail or Allergic Irritation",
         "otc_drugs": [
-            "Cetirizine (10mg) or Loratadine (10mg) for itching/hives/allergies",
-            "Calamine lotion, moisturizers, or mild hydrocortisone cream (for localized itch/rash)",
-            "Benzoyl peroxide/salicylic acid wash (for mild acne) or anti-dandruff shampoo"
+            "Cetirizine (10mg) or Loratadine (10mg) for itching, hives, or allergies",
+            "Calamine lotion, moisturizers, or mild hydrocortisone cream (for localized itch or rash)",
+            "Benzoyl peroxide or salicylic acid wash (for mild acne) or anti-dandruff shampoo"
         ],
         "advice": "Avoid scratching and stop using any new soap, lotion, or food trigger that may have caused the reaction. Get urgent medical help if swelling involves the lips, tongue, or face or causes breathing trouble."
     },
@@ -441,12 +442,12 @@ SYMPTOM_DB = {
             "pain in the sole of the foot", "swollen feet after standing",
             "foot numbness", "foot tingling"
         ],
-        "condition": "Backache / Muscle, Joint or Bone Strain",
+        "condition": "Possible Backache or Muscle, Joint or Bone Strain",
         "otc_drugs": [
             "Ibuprofen (200mg - 400mg with food) or Paracetamol (500mg - 1000mg)",
             "Topical pain-relief gel or warming/cooling rub (applied gently over intact skin)"
         ],
-        "advice": "Rest the strained area, avoid heavy lifting or sudden twisting, and use warm compresses for stiffness or cold packs for fresh swelling. Seek medical care for severe joint swelling, inability to bear weight, or numbness/weakness down a limb."
+        "advice": "Rest the strained area, avoid heavy lifting or sudden twisting, and use warm compresses for stiffness or cold packs for fresh swelling. Seek medical care for severe joint swelling, inability to bear weight, or numbness or weakness down a limb."
     },
     "heart_circulation": {
         "keywords": [
@@ -459,12 +460,12 @@ SYMPTOM_DB = {
             "chest pain after exercise", "chest pressure after physical activity",
             "chest burning sensation", "feeling of tightness in the chest"
         ],
-        "condition": "Circulation, Swelling or Heartbeat Awareness",
+        "condition": "Possible Circulation, Swelling or Heartbeat Symptoms",
         "otc_drugs": [
             "Avoid self-prescribing cardiac or blood-pressure drugs; consult a doctor or pharmacist first",
-            "Supportive elevation of swollen legs/ankles when resting (if no chest/breathing distress)"
+            "Supportive elevation of swollen legs or ankles when resting (if no chest or breathing distress)"
         ],
-        "advice": "Sit or lie down safely if dizzy or lightheaded. Seek urgent emergency medical evaluation for any chest pain/pressure, fainting, palpitations with dizziness, or sudden swelling."
+        "advice": "Sit or lie down safely if dizzy or lightheaded. Seek urgent emergency medical evaluation for any chest pain or pressure, fainting, palpitations with dizziness, or sudden swelling."
     },
     "urinary": {
         "keywords": [
@@ -495,12 +496,12 @@ SYMPTOM_DB = {
             "difficulty starting urination", "straining to urinate",
             "urine leakage during sleep", "painful bladder fullness"
         ],
-        "condition": "Urinary Tract / Bladder or Hydration Symptoms",
+        "condition": "Possible Urinary Tract, Bladder or Hydration Symptoms",
         "otc_drugs": [
             "Drink plenty of water (unless advised to restrict fluids)",
             "Paracetamol (500mg - 1000mg) for mild discomfort while arranging medical care"
         ],
-        "advice": "Do not hold urine for long periods and drink water steadily. See a doctor or clinic promptly for burning/painful urination, flank/kidney pain, fever, or blood/reddish color in urine."
+        "advice": "Do not hold urine for long periods and drink water steadily. See a doctor or clinic promptly for burning or painful urination, flank or kidney pain, fever, or blood or reddish color in urine."
     },
     "male_reproductive": {
         "keywords": [
@@ -518,12 +519,12 @@ SYMPTOM_DB = {
             "unusual genital discharge", "genital rash after shaving",
             "painful lump in the groin", "swollen lymph nodes in the groin"
         ],
-        "condition": "Male Genital / Groin or Sexual Health Symptoms",
+        "condition": "Possible Male Genital, Groin or Sexual Health Symptoms",
         "otc_drugs": [
             "Avoid self-medicating unexplained sores, discharge, or swelling before clinical assessment",
             "Gentle unscented washing and loose breathable cotton underwear"
         ],
-        "advice": "Seek prompt medical evaluation—especially for sudden or severe testicular/scrotal pain, swelling, lumps, discharge, or sores—so a clinician can diagnose and treat the exact cause safely."
+        "advice": "Seek prompt medical evaluation—especially for sudden or severe testicular or scrotal pain, swelling, lumps, discharge, or sores—so a clinician can assess and treat the exact cause safely."
     },
     "female_reproductive": {
         "keywords": [
@@ -542,13 +543,13 @@ SYMPTOM_DB = {
             "menstrual bleeding with large clots",
             "unexpected bleeding between periods"
         ],
-        "condition": "Menstrual, Pelvic, Breast or Pregnancy-Related Symptoms",
+        "condition": "Possible Menstrual, Pelvic, Breast or Pregnancy-Related Symptoms",
         "otc_drugs": [
-            "Ibuprofen or Paracetamol (only if safe in your health/pregnancy status; confirm with pharmacist/doctor)",
-            "Warm compress on lower abdomen/pelvis for cramps",
+            "Ibuprofen or Paracetamol (only if safe in your health or pregnancy status; confirm with pharmacist or doctor)",
+            "Warm compress on lower abdomen or pelvis for cramps",
             "Ginger or small bland frequent meals for mild morning sickness"
         ],
-        "advice": "If you could be pregnant, always check with a doctor or pharmacist before taking any medication. Seek medical care for severe pelvic pain, heavy bleeding, unusual discharge, or breast lumps/nipple changes."
+        "advice": "If you could be pregnant, always check with a doctor or pharmacist before taking any medication. Seek medical care for severe pelvic pain, heavy bleeding, unusual discharge, or breast lumps or nipple changes."
     },
     "sleep_mood": {
         "keywords": [
@@ -560,7 +561,7 @@ SYMPTOM_DB = {
             "difficulty relaxing", "emotional exhaustion",
             "sudden mood changes", "difficulty staying awake"
         ],
-        "condition": "Sleep, Stress, Mood or Mental Wellness Symptoms",
+        "condition": "Possible Sleep, Stress, Mood or Mental Wellness Symptoms",
         "otc_drugs": [
             "Non-drug sleep hygiene and relaxation routines first",
             "Consult a pharmacist or healthcare provider before using any sleep or calming aid"
@@ -577,12 +578,12 @@ SYMPTOM_DB = {
             "difficulty chewing", "burning sensation in mouth",
             "loss of taste", "persistent hiccups"
         ],
-        "condition": "Mouth, Gum, Tooth or Jaw Symptoms",
+        "condition": "Possible Mouth, Gum, Tooth or Jaw Symptoms",
         "otc_drugs": [
-            "Paracetamol or Ibuprofen (with food) for temporary tooth/jaw pain",
-            "Warm salt-water rinses or soothing oral gel/lip balm"
+            "Paracetamol or Ibuprofen (with food) for temporary tooth or jaw pain",
+            "Warm salt-water rinses or soothing oral gel or lip balm"
         ],
-        "advice": "Rinse gently with warm salt water, keep teeth and gums clean with a soft brush, and avoid very hot, cold, or sugary foods. See a dentist for toothaches or gum swelling, and get urgent help for lip/tongue swelling."
+        "advice": "Rinse gently with warm salt water, keep teeth and gums clean with a soft brush, and avoid very hot, cold, or sugary foods. See a dentist for toothaches or gum swelling, and get urgent help for lip or tongue swelling."
     }
 }
 
@@ -592,6 +593,7 @@ MANDATORY_DISCLAIMER = (
     "If symptoms persist or worsen, please visit a licensed pharmacist "
     "or healthcare provider."
 )
+
 
 # --- GROQ NATURAL LANGUAGE PROCESSING ---
 def analyze_with_groq(user_text: str) -> str | None:
@@ -741,8 +743,9 @@ def find_red_flags(user_text: str) -> list[str]:
 def find_matched_conditions(user_text: str) -> list[dict]:
     """
     Match local phrases against SYMPTOM_DB.
-    A category is included once, even if several of its keywords match.
-    Exact duplicate keywords shared by categories are assigned only once.
+    Each category is included at most once, exact duplicate phrases are
+    claimed once, and a single-word generic match will not override a more
+    specific phrase match.
     """
     normalized = normalize_text(user_text)
     matched = []
@@ -750,29 +753,27 @@ def find_matched_conditions(user_text: str) -> list[dict]:
     seen_conditions = set()
     claimed_phrases = set()
 
-    # Longest phrases first helps prevent a broad phrase from obscuring
-    # a more specific phrase. Original category order breaks ties.
     candidates = []
     for category_key, data in SYMPTOM_DB.items():
         for keyword in data.get("keywords", []):
             normalized_keyword = normalize_text(keyword)
             if normalized_keyword:
                 candidates.append(
-                    (len(normalized_keyword.split()), category_key,
-                     normalized_keyword, data)
+                    (len(normalized_keyword.split()), len(normalized_keyword),
+                     category_key, normalized_keyword, data)
                 )
 
-    candidates.sort(key=lambda item: item[0], reverse=True)
+    # Prefer longer, more specific phrases first; original category order breaks ties.
+    candidates.sort(key=lambda item: (-item[0], -item[1]))
 
-    for _, category_key, keyword, data in candidates:
+    for _, _, category_key, keyword, data in candidates:
         if not contains_phrase(normalized, keyword):
             continue
         if phrase_is_negated(normalized, keyword):
             continue
-
-        # Do not let the same exact phrase trigger two categories.
         if keyword in claimed_phrases:
             continue
+
         claimed_phrases.add(keyword)
 
         condition_name = normalize_text(data.get("condition", category_key))
@@ -810,8 +811,7 @@ def parse_patient_details(text: str):
     if weight_match:
         weight_kg = float(weight_match.group(1))
 
-    safety_text = value
-    safety_concerns = any(term in safety_text for term in (
+    safety_concerns = any(term in value for term in (
         "liver disease", "liver problem", "kidney disease", "kidney problem",
         "paracetamol allergy", "allergic to paracetamol", "medicine allergy",
         "drug allergy", "already took paracetamol", "already taken paracetamol",
@@ -823,20 +823,19 @@ def parse_patient_details(text: str):
     if weight_kg is not None and not 0.5 <= weight_kg <= 300:
         return None
 
-    if age_years < 18 and weight_kg is None:
-        return {"age_years": age_years, "age_months": age_months, "weight_kg": None,
-                "safety_concerns": safety_concerns}
-
-    return {"age_years": age_years, "age_months": age_months, "weight_kg": weight_kg,
-            "safety_concerns": safety_concerns}
+    return {
+        "age_years": age_years,
+        "age_months": age_months,
+        "weight_kg": weight_kg,
+        "safety_concerns": safety_concerns,
+    }
 
 
 def pediatric_paracetamol_guidance(profile: dict) -> str | None:
     """Conservative oral reference: 15 mg/kg every 6 hours, max 60 mg/kg/day.
 
-    Basis: South African National Department of Health paediatric dosing reference
-    and NSW Health paracetamol guideline. Keep the supported age range restricted;
-    do not extrapolate this rule to infants under 3 months or adolescents 12+.
+    Keep the supported age range restricted to children aged 3 months to
+    under 12 years without reported safety concerns.
     """
     age = profile.get("age_years")
     weight = profile.get("weight_kg")
@@ -1001,7 +1000,7 @@ async def handle_symptoms(update: Update, context: ContextTypes.DEFAULT_TYPE):
         return
 
     # Idempotency guard: do not process the same Telegram message twice
-    # during this bot process, even if the handler is accidentally invoked twice.
+    # during this bot process.
     message_key = (update.effective_chat.id, update.message.message_id)
     processed = context.application.bot_data.setdefault(
         "processed_message_ids", set()
@@ -1019,8 +1018,6 @@ async def handle_symptoms(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_text = normalize_text(original_text)
     username = user.username or user.first_name or "Unknown"
 
-    # If the bot has asked for patient details, process that reply before treating
-    # it as a new symptom message.
     pending = context.user_data.get("pending_patient_details")
     if pending:
         saved_age = context.user_data.get("pending_patient_age")
@@ -1087,7 +1084,7 @@ async def handle_symptoms(update: Update, context: ContextTypes.DEFAULT_TYPE):
             await send_long_reply(update.message, response_text)
             return
 
-        # 2. Match local symptom database. This remains the primary path.
+        # 2. Match local symptom database first.
         matched_conditions = find_matched_conditions(original_text)
 
         if matched_conditions:
@@ -1137,7 +1134,9 @@ async def cancel_pending(update: Update, context: ContextTypes.DEFAULT_TYPE):
     context.user_data.pop("pending_patient_details", None)
     context.user_data.pop("pending_patient_age", None)
     if update.message:
-        await update.message.reply_text("Okay. I have cancelled the pending medicine guidance. Tell me your symptoms whenever you're ready.")
+        await update.message.reply_text(
+            "Okay. I have cancelled the pending medicine guidance. Tell me your symptoms whenever you're ready."
+        )
 
 
 async def error_handler(update: object, context: ContextTypes.DEFAULT_TYPE):

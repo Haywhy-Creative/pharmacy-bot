@@ -55,15 +55,33 @@ SYMPTOM_DB = {
             "malaria", "bitter taste", "bitter mouth", "yellow eyes",
             "chills and fever", "fever with chills", "fever that comes and goes",
             "fever after travelling", "fever with body weakness", "fever with headache",
-            "fever with joint pain", "fever with muscle pain"
+            "fever with joint pain", "fever with muscle pain", "agu", "malaria fever",
+            "cold shivers", "hot and cold spells", "fever with rigors",
+            "fever with loss of appetite", "fever with nausea", "fever with vomiting",
+            "fever with sweating", "fever lasting several days", "fever with rash",
+            "fever with sore throat", "fever with cough", "fever with stomach pain",
+            "fever with diarrhoea", "recurring fever", "evening fever", "morning fever"
         ],
-        "condition": "Possible Malaria / Febrile Illness",
+        "condition": "Possible Malaria or Febrile Illness",
         "otc_drugs": [
-            "Artemether-Lumefantrine (ACT 20/120 mg — confirm with RDT/blood test first; standard adult pack is 4 tablets at 0h, 8h, then 4 tablets morning & evening for 2 days)",
+            "Artemether-Lumefantrine (ACT 20/120 mg - confirm with RDT or blood test first when possible; adult pack is 4 tablets at 0h, 8h, then 4 tablets morning & evening for 2 days)",
             "Paracetamol 500 mg: 2 capsules/tablets in the morning and 2 in the evening (or every 6 hours as needed for fever/aches; max 8 capsules / 4,000 mg in 24 hours)",
             "Oral Rehydration Salts (ORS: 1 sachet dissolved in 1 liter of clean water, sipped throughout the day) & Vitamin C (500 mg: 1 tablet/capsule morning & evening)"
         ],
         "advice": "Get a rapid malaria diagnostic test (RDT) or blood smear before starting antimalarials when possible. Stay hydrated, rest, eat light meals, and avoid taking Ibuprofen on an empty stomach."
+    },
+    "hypertension": {
+        "keywords": [
+            "hypertension", "high blood pressure", "elevated blood pressure",
+            "bp high", "my bp is high", "blood pressure high", "high bp",
+            "blood pressure reading high", "hypertensive", "high pressure"
+        ],
+        "condition": "High Blood Pressure / Hypertension Guidance",
+        "otc_drugs": [
+            "Do not start, stop, or change blood-pressure capsules or tablets on your own without a doctor or pharmacist",
+            "Continue any blood-pressure medicine already prescribed to you unless told otherwise by your doctor"
+        ],
+        "advice": "Sit quietly and recheck your blood pressure after resting calmly for 5 minutes. Cut back on excess salt, limit caffeine and alcohol, avoid smoking, and seek urgent care if high blood pressure occurs with chest pain, shortness of breath, severe headache, vision changes, or weakness."
     },
     "jedi": {
         "keywords": [
@@ -78,12 +96,14 @@ SYMPTOM_DB = {
             "difficulty passing stool", "painful straining during bowel movement",
             "feeling of incomplete evacuation", "incomplete bowel movement",
             "constipation with bloating", "constipation with abdominal pain",
-            "constipation lasting several days"
+            "constipation lasting several days", "bleeding after stool",
+            "anal soreness", "anal irritation", "straining to pass stool",
+            "infrequent bowel movement", "few bowel movements a week"
         ],
         "condition": "Possible Hemorrhoids (Jedi / Pile) or Constipation",
         "otc_drugs": [
             "Soothing hemorrhoid cream or suppository: apply externally or insert 1 suppository in the morning and 1 in the evening after bowel movements",
-            "Lactulose syrup: 15 mL in the morning and 15 mL in the evening (or Bisacodyl 5 mg: 1–2 tablets at bedtime for short-term relief)",
+            "Lactulose syrup: 15 mL in the morning and 15 mL in the evening (or Bisacodyl 5 mg: 1-2 tablets at bedtime for short-term relief)",
             "Psyllium husk / fiber supplement: 1 sachet or spoonful stirred in a full glass of water morning and evening"
         ],
         "advice": "Drink plenty of water, eat high-fiber foods (fruits, vegetables, whole grains, legumes), avoid straining during bowel movements, and take warm sitz baths for comfort."
@@ -103,12 +123,11 @@ SYMPTOM_DB = {
             "headache after waking up", "headache after eating",
             "headache after exercise", "headache when bending down",
             "headache with nausea", "headache with vomiting",
-            "headache with dizziness", "headache with fever",
-            "headache with neck pain", "headache with sensitivity to sound",
-            "headache that gets worse at night", "feeling of spinning around",
-            "feeling like the room is moving", "unsteady when walking",
-            "loss of coordination", "trouble maintaining balance", "shaking hands",
-            "hand tremors", "leg tremors", "body trembling",
+            "headache with dizziness", "headache with neck pain",
+            "headache with sensitivity to sound", "headache that gets worse at night",
+            "feeling of spinning around", "feeling like the room is moving",
+            "unsteady when walking", "loss of coordination", "trouble maintaining balance",
+            "shaking hands", "hand tremors", "leg tremors", "body trembling",
             "involuntary muscle movements", "muscle twitching",
             "facial muscle twitching", "eyelid spasms",
             "leg jerking during sleep", "burning sensation in feet",
@@ -119,12 +138,13 @@ SYMPTOM_DB = {
             "weak grip strength", "difficulty holding objects",
             "difficulty remembering names", "difficulty remembering recent events",
             "repeatedly forgetting things", "feeling mentally slow",
-            "difficulty finding words", "poor concentration"
+            "difficulty finding words", "poor concentration", "dizzy spell",
+            "feeling faint", "head spinning", "morning headache", "tension headache"
         ],
         "condition": "Possible Headache or Neurological / Dizziness Symptoms",
         "otc_drugs": [
             "Paracetamol 500 mg: 2 capsules/tablets in the morning and 2 in the evening (or every 6 hours as needed; max 8 capsules / 4,000 mg in 24 hours)",
-            "Ibuprofen 200 mg: 1–2 capsules/tablets in the morning and 1–2 in the evening with food (max 1,200 mg in 24 hours; avoid if you have stomach ulcers)",
+            "Ibuprofen 200 mg: 1-2 capsules/tablets in the morning and 1-2 in the evening with food (max 1,200 mg in 24 hours; avoid if you have stomach ulcers)",
             "Meclizine 25 mg or Dimenhydrinate 50 mg: 1 tablet as directed for mild motion or vestibular dizziness"
         ],
         "advice": "Rest in a quiet, dimly lit room, drink water, limit screen strain, and stand up slowly from sitting or lying positions. Seek urgent care for sudden severe headache, confusion, or weakness."
@@ -150,11 +170,12 @@ SYMPTOM_DB = {
             "one eye appears smaller", "cloudy vision",
             "seeing halos around lights", "seeing zigzag lines",
             "red spot in the white of the eye",
-            "discomfort when wearing contact lenses", "difficulty opening the eyes"
+            "discomfort when wearing contact lenses", "difficulty opening the eyes",
+            "gritty eyes", "tired eyes", "eye redness", "eye itching"
         ],
         "condition": "Possible Eye Irritation, Dryness or Allergic Strain",
         "otc_drugs": [
-            "Preservative-free lubricating artificial tears: 1–2 drops in the affected eye(s) morning, afternoon, and evening as needed",
+            "Preservative-free lubricating artificial tears: 1-2 drops in the affected eye(s) morning, afternoon, and evening as needed",
             "Antihistamine eye drops: 1 drop in each affected eye in the morning and 1 drop in the evening (for itchy/allergic eyes)",
             "Sterile saline eye rinse: gentle flush as needed to clear dust or irritation"
         ],
@@ -201,12 +222,13 @@ SYMPTOM_DB = {
             "excessive throat mucus", "bad taste in the throat",
             "throat burning after eating", "throat pain on one side",
             "throat pain in the morning", "throat pain at night",
-            "neck gland swelling"
+            "neck gland swelling", "stuffy nose", "sinus pressure",
+            "sinus pain", "ear buzzing", "ear humming"
         ],
         "condition": "Possible Catarrh or Ear, Nose & Throat Irritation",
         "otc_drugs": [
             "Cetirizine 10 mg or Loratadine 10 mg: 1 tablet/capsule once daily (morning or evening) for allergy/catarrh",
-            "Saline nasal spray: 1–2 sprays per nostril morning and evening (or short-term decongestant spray for max 3–5 days)",
+            "Saline nasal spray: 1-2 sprays per nostril morning and evening (or short-term decongestant spray for max 3-5 days)",
             "Paracetamol 500 mg: 2 capsules/tablets in the morning and 2 in the evening (or every 6 hours as needed for throat/ear pain) plus warm salt-water gargles"
         ],
         "advice": "Stay well-hydrated, use warm steam inhalation for nasal or sinus congestion, rest your voice if hoarse, and never insert cotton swabs or sharp objects deep into the ear canal."
@@ -222,7 +244,7 @@ SYMPTOM_DB = {
             "cough with chest pain", "cough after eating", "cough when lying down",
             "cough after waking up", "cough triggered by cold air",
             "cough triggered by dust", "cough triggered by perfume",
-            "cough with wheezing", "cough with fever", "cough with night sweats",
+            "cough with wheezing", "cough with night sweats",
             "cough with weight loss", "cough lasting several weeks",
             "cough with a barking sound", "cough with a whistling sound",
             "cough causing vomiting", "cough causing choking",
@@ -243,12 +265,13 @@ SYMPTOM_DB = {
             "frequent yawning to get air", "excessive mucus in the chest",
             "difficulty clearing chest mucus", "thick phlegm in the morning",
             "brown-coloured phlegm", "rust-coloured phlegm",
-            "frothy sputum", "foul-smelling sputum", "repeated throat clearing"
+            "frothy sputum", "foul-smelling sputum", "repeated throat clearing",
+            "chesty cough", "catarrh cough", "morning cough", "phlegm in throat"
         ],
         "condition": "Possible Cough or Mild Respiratory / Chest Congestion",
         "otc_drugs": [
             "Dextromethorphan syrup (10 mL morning, afternoon & evening for dry cough) OR Guaifenesin / Bromhexine (10 mL or 1 tablet morning, afternoon & evening for chesty mucus)",
-            "Soothing honey/herbal cough lozenges: 1 lozenge dissolved slowly every 3–4 hours as needed",
+            "Soothing honey/herbal cough lozenges: 1 lozenge dissolved slowly every 3-4 hours as needed",
             "Warm fluids and steam inhalation morning and evening"
         ],
         "advice": "Drink warm liquids, avoid smoke, dust, and cold air triggers, and rest. Seek immediate medical care if you experience severe breathlessness, chest pain, or wheezing at rest."
@@ -261,40 +284,39 @@ SYMPTOM_DB = {
             "upper abdominal pain", "bloating", "excessive gas", "acid reflux",
             "nausea", "vomiting", "frequent vomiting", "diarrhea", "diarrhoea",
             "loose stool", "stomach upset", "running stomach",
-            "loss of appetite", "excessive burping",
-            "stomach discomfort after eating", "stomach discomfort before eating",
-            "pain around the belly button", "pain on the right side of the abdomen",
-            "pain on the left side of the abdomen", "pain below the ribs",
-            "pain above the belly button", "pain after drinking water",
-            "pain after drinking milk", "pain after eating spicy food",
-            "pain after eating oily food", "pain after eating fatty meals",
-            "pain after eating large meals", "pain when pressing the stomach",
-            "stomach tenderness", "stomach swelling", "hard swollen stomach",
-            "abdominal tightness", "abdominal fullness", "abdominal heaviness",
-            "stomach burning", "stomach rumbling after meals",
-            "stomach rumbling without eating", "feeling full quickly",
-            "feeling hungry shortly after eating", "excessive hunger",
-            "reduced appetite in the morning", "feeling sick after eating",
-            "feeling sick after drinking", "vomiting after meals",
-            "vomiting yellow fluid", "vomiting green fluid",
-            "vomiting undigested food", "vomiting after drinking water",
-            "dry heaving", "repeated retching", "feeling nauseated in the morning",
-            "nausea after travelling", "nausea after eating fatty food",
-            "nausea with dizziness", "feeling unable to pass gas",
-            "difficulty passing gas", "painful gas buildup",
-            "gas trapped in the stomach", "abdominal swelling after meals",
-            "stomach cramps before bowel movement",
+            "excessive burping", "stomach discomfort after eating",
+            "stomach discomfort before eating", "pain around the belly button",
+            "pain on the right side of the abdomen", "pain on the left side of the abdomen",
+            "pain below the ribs", "pain above the belly button",
+            "pain after drinking water", "pain after drinking milk",
+            "pain after eating spicy food", "pain after eating oily food",
+            "pain after eating fatty meals", "pain after eating large meals",
+            "pain when pressing the stomach", "stomach tenderness",
+            "stomach swelling", "hard swollen stomach", "abdominal tightness",
+            "abdominal fullness", "abdominal heaviness", "stomach burning",
+            "stomach rumbling after meals", "stomach rumbling without eating",
+            "feeling full quickly", "feeling hungry shortly after eating",
+            "excessive hunger", "reduced appetite in the morning",
+            "feeling sick after eating", "feeling sick after drinking",
+            "vomiting after meals", "vomiting yellow fluid",
+            "vomiting green fluid", "vomiting undigested food",
+            "vomiting after drinking water", "dry heaving", "repeated retching",
+            "feeling nauseated in the morning", "nausea after travelling",
+            "nausea after eating fatty food", "nausea with dizziness",
+            "feeling unable to pass gas", "difficulty passing gas",
+            "painful gas buildup", "gas trapped in the stomach",
+            "abdominal swelling after meals", "stomach cramps before bowel movement",
             "stomach cramps after bowel movement", "diarrhoea after eating",
             "diarrhoea after drinking milk", "diarrhoea with abdominal cramps",
             "diarrhoea with fever", "diarrhoea with mucus",
-            "repeated loose bowel movements",
-            "alternating diarrhoea and constipation",
-            "feeling of fullness after eating", "early satiety"
+            "repeated loose bowel movements", "alternating diarrhoea and constipation",
+            "feeling of fullness after eating", "early satiety", "gastric pain",
+            "ulcer pain", "sour mouth", "acid in throat", "throwing up"
         ],
         "condition": "Possible Stomach Upset, Indigestion, Reflux or Diarrhoea",
         "otc_drugs": [
-            "Omeprazole 20 mg: 1 capsule in the morning before breakfast (or Antacid suspension 10–20 mL after meals and at bedtime for heartburn/acidity)",
-            "Simethicone 40–80 mg: 1–2 capsules/tablets after meals and at bedtime for gas/bloating",
+            "Omeprazole 20 mg: 1 capsule in the morning before breakfast (or Antacid suspension 10-20 mL after meals and at bedtime for heartburn/acidity)",
+            "Simethicone 40-80 mg: 1-2 capsules/tablets after meals and at bedtime for gas/bloating",
             "Oral Rehydration Salts (ORS: 1 sachet in 1 liter clean water, sipped after each loose stool) & Zinc 20 mg: 1 tablet once daily"
         ],
         "advice": "Sip ORS or water steadily if you have loose stool or vomiting, eat bland foods (rice, bananas, toast), and avoid spicy, fatty, or acidic meals. Get prompt medical care for high fever, persistent vomiting, or severe localized abdominal pain."
@@ -309,12 +331,13 @@ SYMPTOM_DB = {
             "sticky stool", "foamy stool", "very dark brown stool",
             "clay-coloured stool", "yellowish stool", "green stool",
             "orange stool", "undigested food in stool",
-            "excessive mucus after bowel movement"
+            "excessive mucus after bowel movement", "passing gas often",
+            "stomach making noise", "stool smell strong", "bowel urgency"
         ],
         "condition": "Possible Bowel Habit or Stool Changes",
         "otc_drugs": [
             "Oral Rehydration Salts (ORS: 1 sachet in 1 liter clean water, sipped steadily if stools are watery or frequent)",
-            "Simethicone 40–80 mg: 1–2 capsules/tablets after meals for excess gas/flatulence",
+            "Simethicone 40-80 mg: 1-2 capsules/tablets after meals for excess gas/flatulence",
             "Dietary fiber & water intake morning and evening if stools are irregular"
         ],
         "advice": "Stay hydrated and note any foods or medications that precede changes. Seek medical evaluation for persistent stool changes, pale or clay stools, fever, or any blood in stool."
@@ -327,11 +350,6 @@ SYMPTOM_DB = {
             "general weakness", "fatigue", "tiredness", "exhaustion",
             "malaise", "loss of energy", "dehydration", "excessive thirst",
             "unexplained weight loss", "unexplained weight gain",
-            "fever with sweating", "fever lasting several days",
-            "fever after eating", "fever with skin rash",
-            "fever with abdominal pain", "fever with vomiting",
-            "fever with diarrhoea", "fever with sore throat",
-            "fever with cough", "fever with loss of appetite",
             "feeling cold despite warm weather",
             "feeling hot without a measured fever",
             "repeated episodes of shivering", "sweating excessively at night",
@@ -345,7 +363,8 @@ SYMPTOM_DB = {
             "feeling exhausted after minor activity",
             "unusual physical tiredness", "feeling physically drained",
             "feeling weak after illness", "general body heaviness",
-            "body aches after waking", "body aches after exercise"
+            "body aches after waking", "body aches after exercise",
+            "weakness", "body pain", "feeling weak", "very thirsty", "dry skin from dehydration"
         ],
         "condition": "Possible Fever, Fatigue or General Body Symptoms",
         "otc_drugs": [
@@ -375,30 +394,31 @@ SYMPTOM_DB = {
             "skin rash after eating certain foods", "rash after using soap",
             "rash after using cosmetics", "rash after wearing jewellery",
             "rash after insect bites", "rash after sun exposure",
-            "rash with fever", "rash with itching", "rash with skin pain",
+            "rash with itching", "rash with skin pain",
             "rash spreading across the body", "swelling after insect bites",
             "swelling after taking medication", "swelling around the lips",
             "swelling around the face", "skin redness after scratching",
-            "skin irritation after shaving", "skin irritation after sweating",
-            "skin irritation in skin folds", "small red spots on the skin",
-            "purple spots on the skin", "skin bruises without injury",
-            "skin wounds that heal slowly", "skin cuts that keep reopening",
-            "skin infections that keep recurring", "excessive scalp sweating",
-            "scalp pain", "tender scalp", "scalp flakes", "scalp sores",
-            "scalp redness", "patchy hair loss", "thinning hair",
-            "hair breaking easily", "excessive facial hair growth",
-            "ingrown hairs", "beard area itching", "beard area bumps",
+            "skin irritation after shaving", "skin irritation in skin folds",
+            "small red spots on the skin", "purple spots on the skin",
+            "skin bruises without injury", "skin wounds that heal slowly",
+            "skin cuts that keep reopening", "skin infections that keep recurring",
+            "excessive scalp sweating", "scalp pain", "tender scalp",
+            "scalp flakes", "scalp sores", "scalp redness",
+            "patchy hair loss", "thinning hair", "hair breaking easily",
+            "excessive facial hair growth", "ingrown hairs",
+            "beard area itching", "beard area bumps",
             "scalp itching after shampooing", "scalp itching after hair treatment",
             "unusual nail discolouration", "brittle fingernails",
             "brittle toenails", "thickened toenails", "nail separation",
             "nail pain", "swelling around the nail", "ingrown toenail pain",
-            "nail colour changes", "nail ridges", "nail breakage"
+            "nail colour changes", "nail ridges", "nail breakage",
+            "eczema", "heat rash", "ringworm", "skin bump", "itchy body"
         ],
         "condition": "Possible Skin, Scalp, Nail or Allergic Irritation",
         "otc_drugs": [
             "Cetirizine 10 mg or Loratadine 10 mg: 1 tablet/capsule once daily for itching, hives, or allergies",
             "Calamine lotion or mild hydrocortisone 1% cream: apply thinly to the affected area morning and evening",
-            "Benzoyl peroxide/salicylic acid wash (morning & evening for mild acne) or anti-dandruff shampoo (2–3 times weekly)"
+            "Benzoyl peroxide/salicylic acid wash (morning & evening for mild acne) or anti-dandruff shampoo (2-3 times weekly)"
         ],
         "advice": "Avoid scratching and stop using any new soap, lotion, or food trigger that may have caused the reaction. Get urgent medical help if swelling involves the lips, tongue, or face or causes breathing trouble."
     },
@@ -438,12 +458,12 @@ SYMPTOM_DB = {
             "shooting pain down the leg", "sciatic-type leg pain",
             "heel pain in the morning", "heel pain when walking",
             "foot pain after standing", "pain under the foot",
-            "pain in the sole of the foot", "swollen feet after standing",
-            "foot numbness", "foot tingling"
+            "pain in the sole of the foot", "foot numbness", "foot tingling",
+            "waist pain", "joint ache", "muscle pull", "sprain", "stiff neck pain"
         ],
         "condition": "Possible Backache or Muscle, Joint or Bone Strain",
         "otc_drugs": [
-            "Ibuprofen 200 mg: 1–2 capsules/tablets in the morning and 1–2 in the evening with food (or Paracetamol 500 mg: 2 capsules/tablets morning & evening; max 8 capsules / 4,000 mg in 24 hours)",
+            "Ibuprofen 200 mg: 1-2 capsules/tablets in the morning and 1-2 in the evening with food (or Paracetamol 500 mg: 2 capsules/tablets morning & evening; max 8 capsules / 4,000 mg in 24 hours)",
             "Topical pain-relief gel or warming/cooling rub: apply gently over intact skin morning and evening"
         ],
         "advice": "Rest the strained area, avoid heavy lifting or sudden twisting, and use warm compresses for stiffness or cold packs for fresh swelling. Seek medical care for severe joint swelling, inability to bear weight, or numbness or weakness down a limb."
@@ -455,9 +475,9 @@ SYMPTOM_DB = {
             "swollen ankles", "swollen legs", "cold hands", "cold feet",
             "poor circulation", "leg cramps while walking",
             "faintness when standing", "pale skin", "sudden loss of balance",
-            "unexplained bruising", "chest pain when taking a deep breath",
-            "chest pain after exercise", "chest pressure after physical activity",
-            "chest burning sensation", "feeling of tightness in the chest"
+            "unexplained bruising", "chest pressure after physical activity",
+            "chest burning sensation", "feeling of tightness in the chest",
+            "heart pounding", "fast heartbeat", "skipped heartbeat", "swollen lower legs"
         ],
         "condition": "Possible Circulation, Swelling or Heartbeat Symptoms",
         "otc_drugs": [
@@ -478,8 +498,7 @@ SYMPTOM_DB = {
             "burning sensation when urinating", "pain at the end of urination",
             "pain at the beginning of urination", "pain throughout urination",
             "urinating more often at night", "waking up repeatedly to urinate",
-            "passing small amounts of urine frequently",
-            "sudden urge to urinate",
+            "passing small amounts of urine frequently", "sudden urge to urinate",
             "accidental urine leakage when coughing",
             "accidental urine leakage when sneezing",
             "accidental urine leakage when laughing",
@@ -493,7 +512,8 @@ SYMPTOM_DB = {
             "reduced urine frequency", "excessive urine volume",
             "weak urine flow", "interrupted urine flow",
             "difficulty starting urination", "straining to urinate",
-            "urine leakage during sleep", "painful bladder fullness"
+            "urine leakage during sleep", "painful bladder fullness",
+            "uti symptoms", "burning urine", "frequent peeing", "pain when peeing"
         ],
         "condition": "Possible Urinary Tract, Bladder or Hydration Symptoms",
         "otc_drugs": [
@@ -513,10 +533,10 @@ SYMPTOM_DB = {
             "testicular lump", "premature ejaculation",
             "difficulty maintaining an erection",
             "genital burning sensation", "genital skin irritation",
-            "genital redness", "genital swelling",
-            "genital sores with pain", "genital sores without pain",
-            "unusual genital discharge", "genital rash after shaving",
-            "painful lump in the groin", "swollen lymph nodes in the groin"
+            "genital redness", "genital sores with pain",
+            "genital sores without pain", "unusual genital discharge",
+            "genital rash after shaving", "painful lump in the groin",
+            "swollen lymph nodes in the groin", "balls pain", "groin ache"
         ],
         "condition": "Possible Male Genital, Groin or Sexual Health Symptoms",
         "otc_drugs": [
@@ -540,12 +560,13 @@ SYMPTOM_DB = {
             "menstrual pain spreading to the thighs",
             "menstrual bleeding lasting longer than usual",
             "menstrual bleeding with large clots",
-            "unexpected bleeding between periods"
+            "unexpected bleeding between periods", "period pain",
+            "late period", "vaginal discharge itching", "breast lump"
         ],
         "condition": "Possible Menstrual, Pelvic, Breast or Pregnancy-Related Symptoms",
         "otc_drugs": [
-            "Paracetamol 500 mg: 2 capsules/tablets in the morning and 2 in the evening (or Ibuprofen 200 mg: 1–2 capsules/tablets morning & evening with food ONLY if not pregnant)",
-            "Warm compress on lower abdomen or pelvis for 15–20 minutes morning and evening for cramps",
+            "Paracetamol 500 mg: 2 capsules/tablets in the morning and 2 in the evening (or Ibuprofen 200 mg: 1-2 capsules/tablets morning & evening with food ONLY if not pregnant)",
+            "Warm compress on lower abdomen or pelvis for 15-20 minutes morning and evening for cramps",
             "Ginger tea or small bland frequent meals for mild morning sickness"
         ],
         "advice": "If you could be pregnant, always check with a doctor or pharmacist before taking any medication. Seek medical care for severe pelvic pain, heavy bleeding, unusual discharge, or breast lumps or nipple changes."
@@ -558,7 +579,8 @@ SYMPTOM_DB = {
             "irritability", "anxiety", "excessive worrying", "low mood",
             "feeling sad", "loss of interest", "panic attacks",
             "difficulty relaxing", "emotional exhaustion",
-            "sudden mood changes", "difficulty staying awake"
+            "sudden mood changes", "difficulty staying awake",
+            "cant sleep", "trouble sleeping", "feeling stressed", "feeling anxious"
         ],
         "condition": "Possible Sleep, Stress, Mood or Mental Wellness Symptoms",
         "otc_drugs": [
@@ -575,11 +597,11 @@ SYMPTOM_DB = {
             "white patches in mouth", "difficulty opening mouth", "jaw pain",
             "mouth bleeding", "lip swelling", "cracked lips",
             "difficulty chewing", "burning sensation in mouth",
-            "loss of taste", "persistent hiccups"
+            "loss of taste", "persistent hiccups", "gum pain", "mouth sore"
         ],
         "condition": "Possible Mouth, Gum, Tooth or Jaw Symptoms",
         "otc_drugs": [
-            "Paracetamol 500 mg: 2 capsules/tablets in the morning and 2 in the evening (or Ibuprofen 200 mg: 1–2 capsules/tablets morning & evening with food for temporary tooth/jaw pain)",
+            "Paracetamol 500 mg: 2 capsules/tablets in the morning and 2 in the evening (or Ibuprofen 200 mg: 1-2 capsules/tablets morning & evening with food for temporary tooth/jaw pain)",
             "Warm salt-water rinses morning, afternoon, and evening plus soothing oral gel or lip balm"
         ],
         "advice": "Rinse gently with warm salt water, keep teeth and gums clean with a soft brush, and avoid very hot, cold, or sugary foods. See a dentist for toothaches or gum swelling, and get urgent help for lip or tongue swelling."
@@ -594,6 +616,61 @@ MANDATORY_DISCLAIMER = (
 
 # --- GROQ NATURAL LANGUAGE PROCESSING ---
 def analyze_with_groq(user_text: str) -> str | None:
+    """
+    Use Groq as a direct fallback when local symptom matching does not
+    match a symptom in SYMPTOM_DB. Gives practical pharmacy and home-care
+    guidance without diagnosing or prescribing.
+    """
+    if not GROQ_API_KEY:
+        return None
+
+    system_prompt = (
+        "You are a helpful pharmacy information assistant. "
+        "The user is describing a symptom not directly listed in the local guide. "
+        "Give clear, practical first-aid and home-care information right away "
+        "instead of apologizing or saying you cannot answer. "
+        "Do not diagnose, claim a condition is confirmed, or prescribe medication. "
+        "Ask for the person's age (and weight in kg if under 18) plus any "
+        "allergies, pregnancy/breastfeeding, liver/kidney issues, or medicines "
+        "already taken. "
+        "If the user describes a possible emergency, advise immediate emergency care. "
+        "Use plain text without Markdown formatting."
+    )
+
+    payload = {
+        "model": GROQ_MODEL,
+        "temperature": 0.2,
+        "max_tokens": 450,
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_text},
+        ],
+    }
+
+    req = urlrequest.Request(
+        "https://api.groq.com/openai/v1/chat/completions",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {GROQ_API_KEY}",
+            "Content-Type": "application/json",
+            "User-Agent": "TelegramPharmacyBot/1.0",
+        },
+        method="POST",
+    )
+
+    try:
+        with urlrequest.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            content = data["choices"][0]["message"]["content"].strip()
+            if content:
+                return content + MANDATORY_DISCLAIMER
+    except (HTTPError, URLError, KeyError, IndexError, TimeoutError,
+            json.JSONDecodeError, OSError) as exc:
+        logging.warning("Groq API fallback triggered: %s", exc)
+    except Exception:
+        logging.exception("Unexpected Groq API error")
+
+    return None
     """
     Use Groq as a language fallback only when local symptom matching
     cannot identify the user's meaning. It must not diagnose or prescribe.
@@ -987,7 +1064,230 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     )
 
 
+
 async def handle_symptoms(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    if not update.message or not update.message.text:
+        return
+
+    user = update.effective_user
+    if user is None:
+        return
+
+    # Prevent duplicate processing of the same Telegram message.
+    message_key = (update.effective_chat.id, update.message.message_id)
+    processed = context.application.bot_data.setdefault(
+        "processed_message_ids", set()
+    )
+
+    if message_key in processed:
+        logging.warning("Duplicate update ignored: %s", message_key)
+        return
+
+    processed.add(message_key)
+
+    if len(processed) > 5000:
+        processed.clear()
+        processed.add(message_key)
+
+    original_text = update.message.text.strip()
+    user_text = normalize_text(original_text)
+    username = user.username or user.first_name or "Unknown"
+
+    extra_note_groups = [
+        ("pregnancy/breastfeeding", (
+            "pregnant", "pregnancy", "breastfeeding", "nursing"
+        )),
+        ("medicine/drug allergy", (
+            "allergy", "allergic", "allergies"
+        )),
+        ("liver/kidney condition", (
+            "liver", "kidney"
+        )),
+        ("stomach/ulcer history", (
+            "ulcer", "gastric"
+        )),
+        ("other medicines already taken", (
+            "already took", "already taken", "taking ",
+            "on medication", "overdose"
+        )),
+    ]
+
+    def extract_extra_notes(text_value: str) -> list[str]:
+        norm_val = normalize_text(text_value)
+        raw_val = (text_value or "").lower()
+        found = []
+
+        for label, terms in extra_note_groups:
+            if any(term in norm_val or term in raw_val for term in terms):
+                found.append(label)
+
+        return found
+
+    # Handle a pending request for patient age and weight.
+    pending = context.user_data.get("pending_patient_details")
+
+    if pending:
+        saved_age = context.user_data.get("pending_patient_age")
+        incoming_notes = extract_extra_notes(original_text)
+
+        profile = None
+
+        if saved_age:
+            weight_match = re.search(
+                r"\b(\d+(?:\.\d+)?)\s*(?:kg|kgs|kilograms?)\b",
+                normalize_text(original_text),
+            )
+
+            if weight_match:
+                profile = dict(saved_age)
+                profile["weight_kg"] = float(weight_match.group(1))
+
+                merged_notes = list(dict.fromkeys(
+                    (profile.get("extra_notes") or []) + incoming_notes
+                ))
+
+                profile["extra_notes"] = merged_notes
+                profile["safety_concerns"] = bool(
+                    profile.get("safety_concerns") or merged_notes
+                )
+            else:
+                profile = parse_patient_details(original_text)
+
+                if profile is not None:
+                    merged_notes = list(dict.fromkeys(
+                        (saved_age.get("extra_notes") or [])
+                        + (profile.get("extra_notes") or [])
+                        + incoming_notes
+                    ))
+
+                    profile["extra_notes"] = merged_notes
+                    profile["safety_concerns"] = bool(
+                        saved_age.get("safety_concerns")
+                        or profile.get("safety_concerns")
+                        or merged_notes
+                    )
+        else:
+            profile = parse_patient_details(original_text)
+
+            if profile is not None:
+                merged_notes = list(dict.fromkeys(
+                    (profile.get("extra_notes") or []) + incoming_notes
+                ))
+
+                profile["extra_notes"] = merged_notes
+                profile["safety_concerns"] = bool(
+                    profile.get("safety_concerns") or merged_notes
+                )
+
+        if profile is None:
+            await update.message.reply_text(
+                "Please send the patient's age. For a child, include their "
+                "weight in kg. Examples: 32 years, or 4 years 16 kg, "
+                "or 8 months 8 kg."
+            )
+            return
+
+        if profile.get("age_years", 18) < 18 and profile.get("weight_kg") is None:
+            context.user_data["pending_patient_age"] = profile
+
+            await update.message.reply_text(
+                "Thanks. Please also send the child's current weight in kg "
+                "(for example: 16 kg), along with any allergies or other details."
+            )
+            return
+
+        context.user_data.pop("pending_patient_age", None)
+        context.user_data.pop("pending_patient_details", None)
+
+        response_text = build_symptom_response(pending, profile)
+
+        log_interaction(
+            user.id, username, original_text, response_text
+        )
+
+        await send_long_reply(update.message, response_text)
+        return
+
+    if not user_text:
+        await update.message.reply_text(
+            "Please describe the symptom you are experiencing."
+        )
+        return
+
+    try:
+        # 1. Check for emergency warning signs first.
+        emergency_flags = find_red_flags(original_text)
+
+        if emergency_flags:
+            response_text = (
+                "🚨 URGENT MEDICAL WARNING\n\n"
+                "You mentioned a symptom that can require urgent medical assessment:\n"
+                + "\n".join(f"• {flag}" for flag in emergency_flags)
+                + "\n\nPlease seek immediate assessment at the nearest hospital "
+                  "emergency department. Do not delay care to try an over-the-counter "
+                  "medicine. If the person is in immediate danger, contact local "
+                  "emergency services."
+            )
+
+            log_interaction(
+                user.id, username, original_text, response_text
+            )
+
+            await send_long_reply(update.message, response_text)
+            return
+
+        # 2. Search the local symptom database.
+        matched_conditions = find_matched_conditions(original_text)
+
+        if matched_conditions:
+            context.user_data["pending_patient_details"] = matched_conditions
+
+            response_text = (
+                "I found relevant first-aid guidance and home-care options. "
+                "Before I show medicine guidance, please tell me the patient's age. "
+                "If the patient is under 18, include their current weight in kg.\n\n"
+                "Examples: 32 years; 4 years, 16 kg; or 8 months, 8 kg.\n\n"
+                "Also mention if the patient is pregnant/breastfeeding, has a "
+                "medicine allergy, liver/kidney disease, or has already taken "
+                "any medicine."
+            )
+
+        else:
+            # 3. Let Groq answer directly when the symptom is not in SYMPTOM_DB.
+            groq_reply = await asyncio.to_thread(
+                analyze_with_groq, original_text
+            )
+
+            if groq_reply:
+                response_text = groq_reply
+            else:
+                response_text = (
+                    "Please share a little more detail about what you are feeling, "
+                    "how long it has lasted, and the person's age so I can "
+                    "give helpful pharmacy and home-care guidance."
+                    + MANDATORY_DISCLAIMER
+                )
+
+        log_interaction(
+            user.id, username, original_text, response_text
+        )
+
+        await send_long_reply(update.message, response_text)
+
+    except Exception:
+        logging.exception("Error while handling a symptom message")
+
+        safe_message = (
+            "Sorry, something went wrong while processing your message. "
+            "Please try again. If you may be experiencing an emergency, "
+            "seek urgent medical care now."
+        )
+
+        try:
+            await update.message.reply_text(safe_message)
+        except Exception:
+            logging.exception("Could not send the error reply")
+
     if not update.message or not update.message.text:
         return
 

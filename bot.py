@@ -766,4 +766,4 @@ if __name__ == "__main__":
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_symptoms))
     app.add_error_handler(error_handler)
     print("Human-like Pharmacy Bot is running via polling with health server...")
-    app.run_polling()
+    app.run_polling(drop_pending_updates=True)

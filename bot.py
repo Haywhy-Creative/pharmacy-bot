@@ -49,7 +49,6 @@ RED_FLAGS = [
     "poisoning", "overdose", "blue face", "unable to wake",
     "severe dehydration", "vomiting green fluid with severe abdominal pain"
 ]
-
 SYMPTOM_DB = {
     "malaria": {
         "keywords": [
@@ -60,9 +59,9 @@ SYMPTOM_DB = {
         ],
         "condition": "Possible Malaria / Febrile Illness",
         "otc_drugs": [
-            "Artemether-Lumefantrine (ACT - confirm with RDT or blood test first when possible)",
-            "Paracetamol (500mg - 1000mg for fever and body aches)",
-            "Oral Rehydration Salts (ORS) & Vitamin C"
+            "Artemether-Lumefantrine (ACT 20/120 mg — confirm with RDT/blood test first; standard adult pack is 4 tablets at 0h, 8h, then 4 tablets morning & evening for 2 days)",
+            "Paracetamol 500 mg: 2 capsules/tablets in the morning and 2 in the evening (or every 6 hours as needed for fever/aches; max 8 capsules / 4,000 mg in 24 hours)",
+            "Oral Rehydration Salts (ORS: 1 sachet dissolved in 1 liter of clean water, sipped throughout the day) & Vitamin C (500 mg: 1 tablet/capsule morning & evening)"
         ],
         "advice": "Get a rapid malaria diagnostic test (RDT) or blood smear before starting antimalarials when possible. Stay hydrated, rest, eat light meals, and avoid taking Ibuprofen on an empty stomach."
     },
@@ -83,9 +82,9 @@ SYMPTOM_DB = {
         ],
         "condition": "Possible Hemorrhoids (Jedi / Pile) or Constipation",
         "otc_drugs": [
-            "Soothing hemorrhoid cream or suppositories (e.g., hydrocortisone, bismuth, or zinc oxide)",
-            "Lactulose syrup or Bisacodyl (short-term constipation relief)",
-            "Psyllium husk or dietary fiber supplements"
+            "Soothing hemorrhoid cream or suppository: apply externally or insert 1 suppository in the morning and 1 in the evening after bowel movements",
+            "Lactulose syrup: 15 mL in the morning and 15 mL in the evening (or Bisacodyl 5 mg: 1–2 tablets at bedtime for short-term relief)",
+            "Psyllium husk / fiber supplement: 1 sachet or spoonful stirred in a full glass of water morning and evening"
         ],
         "advice": "Drink plenty of water, eat high-fiber foods (fruits, vegetables, whole grains, legumes), avoid straining during bowel movements, and take warm sitz baths for comfort."
     },
@@ -124,9 +123,9 @@ SYMPTOM_DB = {
         ],
         "condition": "Possible Headache or Neurological / Dizziness Symptoms",
         "otc_drugs": [
-            "Paracetamol (500mg - 1000mg)",
-            "Ibuprofen (200mg - 400mg with food)",
-            "Meclizine or Dimenhydrinate (for mild motion or vestibular dizziness, if appropriate)"
+            "Paracetamol 500 mg: 2 capsules/tablets in the morning and 2 in the evening (or every 6 hours as needed; max 8 capsules / 4,000 mg in 24 hours)",
+            "Ibuprofen 200 mg: 1–2 capsules/tablets in the morning and 1–2 in the evening with food (max 1,200 mg in 24 hours; avoid if you have stomach ulcers)",
+            "Meclizine 25 mg or Dimenhydrinate 50 mg: 1 tablet as directed for mild motion or vestibular dizziness"
         ],
         "advice": "Rest in a quiet, dimly lit room, drink water, limit screen strain, and stand up slowly from sitting or lying positions. Seek urgent care for sudden severe headache, confusion, or weakness."
     },
@@ -155,9 +154,9 @@ SYMPTOM_DB = {
         ],
         "condition": "Possible Eye Irritation, Dryness or Allergic Strain",
         "otc_drugs": [
-            "Preservative-free lubricating artificial tears",
-            "Antihistamine eye drops (for itchy or allergic eyes)",
-            "Sterile saline eye rinse"
+            "Preservative-free lubricating artificial tears: 1–2 drops in the affected eye(s) morning, afternoon, and evening as needed",
+            "Antihistamine eye drops: 1 drop in each affected eye in the morning and 1 drop in the evening (for itchy/allergic eyes)",
+            "Sterile saline eye rinse: gentle flush as needed to clear dust or irritation"
         ],
         "advice": "Avoid rubbing your eyes, remove contact lenses until evaluated, rest from screens, and use a clean cool or warm compress. See an eye specialist promptly for vision changes, severe eye pain, or thick pus."
     },
@@ -206,9 +205,9 @@ SYMPTOM_DB = {
         ],
         "condition": "Possible Catarrh or Ear, Nose & Throat Irritation",
         "otc_drugs": [
-            "Cetirizine (10mg) or Loratadine (10mg) for allergy or catarrh",
-            "Saline nasal spray or short-term decongestant spray (max 3-5 days)",
-            "Throat lozenges or warm salt-water gargle; Paracetamol or Ibuprofen for throat or ear pain"
+            "Cetirizine 10 mg or Loratadine 10 mg: 1 tablet/capsule once daily (morning or evening) for allergy/catarrh",
+            "Saline nasal spray: 1–2 sprays per nostril morning and evening (or short-term decongestant spray for max 3–5 days)",
+            "Paracetamol 500 mg: 2 capsules/tablets in the morning and 2 in the evening (or every 6 hours as needed for throat/ear pain) plus warm salt-water gargles"
         ],
         "advice": "Stay well-hydrated, use warm steam inhalation for nasal or sinus congestion, rest your voice if hoarse, and never insert cotton swabs or sharp objects deep into the ear canal."
     },
@@ -248,9 +247,9 @@ SYMPTOM_DB = {
         ],
         "condition": "Possible Cough or Mild Respiratory / Chest Congestion",
         "otc_drugs": [
-            "Dextromethorphan (for dry cough) or Guaifenesin / Bromhexine (for chesty mucus)",
-            "Soothing honey or herbal cough syrup or lozenges",
-            "Warm fluids and steam inhalation"
+            "Dextromethorphan syrup (10 mL morning, afternoon & evening for dry cough) OR Guaifenesin / Bromhexine (10 mL or 1 tablet morning, afternoon & evening for chesty mucus)",
+            "Soothing honey/herbal cough lozenges: 1 lozenge dissolved slowly every 3–4 hours as needed",
+            "Warm fluids and steam inhalation morning and evening"
         ],
         "advice": "Drink warm liquids, avoid smoke, dust, and cold air triggers, and rest. Seek immediate medical care if you experience severe breathlessness, chest pain, or wheezing at rest."
     },
@@ -294,9 +293,9 @@ SYMPTOM_DB = {
         ],
         "condition": "Possible Stomach Upset, Indigestion, Reflux or Diarrhoea",
         "otc_drugs": [
-            "Antacid tablets or suspension or Omeprazole (for heartburn, acidity, or reflux)",
-            "Simethicone (for gas or bloating) or Hyoscine (for mild cramps)",
-            "Oral Rehydration Salts (ORS) & Zinc (for loose stool or diarrhoea)"
+            "Omeprazole 20 mg: 1 capsule in the morning before breakfast (or Antacid suspension 10–20 mL after meals and at bedtime for heartburn/acidity)",
+            "Simethicone 40–80 mg: 1–2 capsules/tablets after meals and at bedtime for gas/bloating",
+            "Oral Rehydration Salts (ORS: 1 sachet in 1 liter clean water, sipped after each loose stool) & Zinc 20 mg: 1 tablet once daily"
         ],
         "advice": "Sip ORS or water steadily if you have loose stool or vomiting, eat bland foods (rice, bananas, toast), and avoid spicy, fatty, or acidic meals. Get prompt medical care for high fever, persistent vomiting, or severe localized abdominal pain."
     },
@@ -314,9 +313,9 @@ SYMPTOM_DB = {
         ],
         "condition": "Possible Bowel Habit or Stool Changes",
         "otc_drugs": [
-            "Oral Rehydration Salts (ORS) if stools are watery or frequent",
-            "Simethicone (for excess gas or flatulence)",
-            "Fiber and hydration support if stools are irregular"
+            "Oral Rehydration Salts (ORS: 1 sachet in 1 liter clean water, sipped steadily if stools are watery or frequent)",
+            "Simethicone 40–80 mg: 1–2 capsules/tablets after meals for excess gas/flatulence",
+            "Dietary fiber & water intake morning and evening if stools are irregular"
         ],
         "advice": "Stay hydrated and note any foods or medications that precede changes. Seek medical evaluation for persistent stool changes, pale or clay stools, fever, or any blood in stool."
     },
@@ -350,8 +349,8 @@ SYMPTOM_DB = {
         ],
         "condition": "Possible Fever, Fatigue or General Body Symptoms",
         "otc_drugs": [
-            "Paracetamol (500mg - 1000mg for fever and body aches)",
-            "Oral Rehydration Salts (ORS) or electrolyte fluids (for dehydration or sweating)"
+            "Paracetamol 500 mg: 2 capsules/tablets in the morning and 2 in the evening (or every 6 hours as needed for fever/body aches; max 8 capsules / 4,000 mg in 24 hours)",
+            "Oral Rehydration Salts (ORS: 1 sachet in 1 liter clean water) or electrolyte fluids sipped throughout the day"
         ],
         "advice": "Rest, drink plenty of fluids, wear light breathable clothing, and monitor your temperature. Seek medical care if fever persists, spikes high, or comes with severe symptoms."
     },
@@ -397,9 +396,9 @@ SYMPTOM_DB = {
         ],
         "condition": "Possible Skin, Scalp, Nail or Allergic Irritation",
         "otc_drugs": [
-            "Cetirizine (10mg) or Loratadine (10mg) for itching, hives, or allergies",
-            "Calamine lotion, moisturizers, or mild hydrocortisone cream (for localized itch or rash)",
-            "Benzoyl peroxide or salicylic acid wash (for mild acne) or anti-dandruff shampoo"
+            "Cetirizine 10 mg or Loratadine 10 mg: 1 tablet/capsule once daily for itching, hives, or allergies",
+            "Calamine lotion or mild hydrocortisone 1% cream: apply thinly to the affected area morning and evening",
+            "Benzoyl peroxide/salicylic acid wash (morning & evening for mild acne) or anti-dandruff shampoo (2–3 times weekly)"
         ],
         "advice": "Avoid scratching and stop using any new soap, lotion, or food trigger that may have caused the reaction. Get urgent medical help if swelling involves the lips, tongue, or face or causes breathing trouble."
     },
@@ -444,8 +443,8 @@ SYMPTOM_DB = {
         ],
         "condition": "Possible Backache or Muscle, Joint or Bone Strain",
         "otc_drugs": [
-            "Ibuprofen (200mg - 400mg with food) or Paracetamol (500mg - 1000mg)",
-            "Topical pain-relief gel or warming/cooling rub (applied gently over intact skin)"
+            "Ibuprofen 200 mg: 1–2 capsules/tablets in the morning and 1–2 in the evening with food (or Paracetamol 500 mg: 2 capsules/tablets morning & evening; max 8 capsules / 4,000 mg in 24 hours)",
+            "Topical pain-relief gel or warming/cooling rub: apply gently over intact skin morning and evening"
         ],
         "advice": "Rest the strained area, avoid heavy lifting or sudden twisting, and use warm compresses for stiffness or cold packs for fresh swelling. Seek medical care for severe joint swelling, inability to bear weight, or numbness or weakness down a limb."
     },
@@ -462,7 +461,7 @@ SYMPTOM_DB = {
         ],
         "condition": "Possible Circulation, Swelling or Heartbeat Symptoms",
         "otc_drugs": [
-            "Avoid self-prescribing cardiac or blood-pressure drugs; consult a doctor or pharmacist first",
+            "Avoid self-prescribing cardiac or blood-pressure capsules/tablets; consult a doctor or pharmacist first",
             "Supportive elevation of swollen legs or ankles when resting (if no chest or breathing distress)"
         ],
         "advice": "Sit or lie down safely if dizzy or lightheaded. Seek urgent emergency medical evaluation for any chest pain or pressure, fainting, palpitations with dizziness, or sudden swelling."
@@ -498,8 +497,8 @@ SYMPTOM_DB = {
         ],
         "condition": "Possible Urinary Tract, Bladder or Hydration Symptoms",
         "otc_drugs": [
-            "Drink plenty of water (unless advised to restrict fluids)",
-            "Paracetamol (500mg - 1000mg) for mild discomfort while arranging medical care"
+            "Drink plenty of clean water throughout the day (unless advised to restrict fluids)",
+            "Paracetamol 500 mg: 2 capsules/tablets in the morning and 2 in the evening (or every 6 hours as needed for mild discomfort while arranging medical care)"
         ],
         "advice": "Do not hold urine for long periods and drink water steadily. See a doctor or clinic promptly for burning or painful urination, flank or kidney pain, fever, or blood or reddish color in urine."
     },
@@ -522,7 +521,7 @@ SYMPTOM_DB = {
         "condition": "Possible Male Genital, Groin or Sexual Health Symptoms",
         "otc_drugs": [
             "Avoid self-medicating unexplained sores, discharge, or swelling before clinical assessment",
-            "Gentle unscented washing and loose breathable cotton underwear"
+            "Gentle unscented washing morning and evening and loose breathable cotton underwear"
         ],
         "advice": "Seek prompt medical evaluation—especially for sudden or severe testicular or scrotal pain, swelling, lumps, discharge, or sores—so a clinician can assess and treat the exact cause safely."
     },
@@ -545,9 +544,9 @@ SYMPTOM_DB = {
         ],
         "condition": "Possible Menstrual, Pelvic, Breast or Pregnancy-Related Symptoms",
         "otc_drugs": [
-            "Ibuprofen or Paracetamol (only if safe in your health or pregnancy status; confirm with pharmacist or doctor)",
-            "Warm compress on lower abdomen or pelvis for cramps",
-            "Ginger or small bland frequent meals for mild morning sickness"
+            "Paracetamol 500 mg: 2 capsules/tablets in the morning and 2 in the evening (or Ibuprofen 200 mg: 1–2 capsules/tablets morning & evening with food ONLY if not pregnant)",
+            "Warm compress on lower abdomen or pelvis for 15–20 minutes morning and evening for cramps",
+            "Ginger tea or small bland frequent meals for mild morning sickness"
         ],
         "advice": "If you could be pregnant, always check with a doctor or pharmacist before taking any medication. Seek medical care for severe pelvic pain, heavy bleeding, unusual discharge, or breast lumps or nipple changes."
     },
@@ -563,8 +562,8 @@ SYMPTOM_DB = {
         ],
         "condition": "Possible Sleep, Stress, Mood or Mental Wellness Symptoms",
         "otc_drugs": [
-            "Non-drug sleep hygiene and relaxation routines first",
-            "Consult a pharmacist or healthcare provider before using any sleep or calming aid"
+            "Non-drug sleep hygiene and relaxation routines first (consistent bedtime, low screen light)",
+            "Consult a pharmacist or healthcare provider before using any sleep or calming capsules/tablets"
         ],
         "advice": "Keep a consistent sleep schedule, limit caffeine and screens before bed, and take slow deep breaths during stress. Reach out to a healthcare professional or trusted support if low mood, anxiety, or sleep issues persist."
     },
@@ -580,13 +579,12 @@ SYMPTOM_DB = {
         ],
         "condition": "Possible Mouth, Gum, Tooth or Jaw Symptoms",
         "otc_drugs": [
-            "Paracetamol or Ibuprofen (with food) for temporary tooth or jaw pain",
-            "Warm salt-water rinses or soothing oral gel or lip balm"
+            "Paracetamol 500 mg: 2 capsules/tablets in the morning and 2 in the evening (or Ibuprofen 200 mg: 1–2 capsules/tablets morning & evening with food for temporary tooth/jaw pain)",
+            "Warm salt-water rinses morning, afternoon, and evening plus soothing oral gel or lip balm"
         ],
         "advice": "Rinse gently with warm salt water, keep teeth and gums clean with a soft brush, and avoid very hot, cold, or sugary foods. See a dentist for toothaches or gum swelling, and get urgent help for lip or tongue swelling."
     }
 }
-
 MANDATORY_DISCLAIMER = (
     "\n\nNote: This is general pharmacy guidance to help ease symptoms "
     "safely. If symptoms last, worsen, or concern you, please speak with "
@@ -897,12 +895,11 @@ def build_symptom_response(matched_conditions: list[dict], profile: dict | None 
             if "paracetamol" in normalized_drug:
                 has_paracetamol = True
             if is_child:
-                # Never show an adult-strength dose to a child.
-                drug = re.sub(r"\s*\([^)]*\d+\s*mg[^)]*\)", "", drug, flags=re.I)
-                drug = re.sub(r"\b\d+\s*mg\s*[-–to]+\s*\d+\s*mg\b", "", drug, flags=re.I)
-                drug = re.sub(r"\s{2,}", " ", drug).strip(" ,;-")
-            drugs.append(drug)
-
+                # Strip adult capsule/tablet counts and adult mg schedules for children.
+                drug = re.split(r":\s*\d", drug, maxsplit=1)[0]
+                drug = re.sub(r"\s*\([^)]*\d+\s*(?:mg|tablets?|capsules?|mL)[^)]*\)", "", drug, flags=re.I)
+                drug = re.sub(r"\b\d+\s*mg\b", "", drug, flags=re.I)
+                drug = re.sub(r"\s{2,}", " ", drug).strip(" ,;:-")
         if drugs:
             lines.append("\nMedicine options from the symptom guide:")
             lines.extend(f"• {drug}" for drug in drugs)
@@ -991,6 +988,164 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 async def handle_symptoms(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    if not update.message or not update.message.text:
+        return
+
+    user = update.effective_user
+    if user is None:
+        return
+
+    # Idempotency guard: do not process the same Telegram message twice
+    # during this bot process.
+    message_key = (update.effective_chat.id, update.message.message_id)
+    processed = context.application.bot_data.setdefault(
+        "processed_message_ids", set()
+    )
+    if message_key in processed:
+        logging.warning("Duplicate update ignored: %s", message_key)
+        return
+
+    processed.add(message_key)
+    if len(processed) > 5000:
+        processed.clear()
+        processed.add(message_key)
+
+    original_text = update.message.text.strip()
+    user_text = normalize_text(original_text)
+    username = user.username or user.first_name or "Unknown"
+
+    extra_note_groups = [
+        ("pregnancy/breastfeeding", ("pregnant", "pregnancy", "breastfeeding", "nursing")),
+        ("medicine/drug allergy", ("allergy", "allergic", "allergies")),
+        ("liver/kidney condition", ("liver", "kidney")),
+        ("stomach/ulcer history", ("ulcer", "gastric")),
+        ("other medicines already taken", ("already took", "already taken", "taking ", "on medication", "overdose")),
+    ]
+
+    def extract_extra_notes(text_value: str) -> list[str]:
+        norm_val = normalize_text(text_value)
+        raw_val = (text_value or "").lower()
+        found = []
+        for label, terms in extra_note_groups:
+            if any(term in norm_val or term in raw_val for term in terms):
+                found.append(label)
+        return found
+
+    pending = context.user_data.get("pending_patient_details")
+    if pending:
+        saved_age = context.user_data.get("pending_patient_age")
+        incoming_notes = extract_extra_notes(original_text)
+
+        if saved_age:
+            weight_match = re.search(
+                r"\b(\d+(?:\.\d+)?)\s*(?:kg|kgs|kilograms?)\b",
+                normalize_text(original_text),
+            )
+            if weight_match:
+                profile = dict(saved_age)
+                profile["weight_kg"] = float(weight_match.group(1))
+                merged_notes = list(dict.fromkeys((profile.get("extra_notes") or []) + incoming_notes))
+                profile["extra_notes"] = merged_notes
+                profile["safety_concerns"] = bool(profile.get("safety_concerns") or merged_notes)
+            else:
+                profile = parse_patient_details(original_text)
+                if profile is not None:
+                    merged_notes = list(dict.fromkeys((saved_age.get("extra_notes") or []) + (profile.get("extra_notes") or []) + incoming_notes))
+                    profile["extra_notes"] = merged_notes
+                    profile["safety_concerns"] = bool(saved_age.get("safety_concerns") or profile.get("safety_concerns") or merged_notes)
+        else:
+            profile = parse_patient_details(original_text)
+            if profile is not None:
+                merged_notes = list(dict.fromkeys((profile.get("extra_notes") or []) + incoming_notes))
+                profile["extra_notes"] = merged_notes
+                profile["safety_concerns"] = bool(profile.get("safety_concerns") or merged_notes)
+
+        if profile is None:
+            await update.message.reply_text(
+                "Please send the patient's age. For a child, include their weight in kg. "
+                "Examples: 32 years, or 4 years 16 kg, or 8 months 8 kg."
+            )
+            return
+        if profile.get("age_years", 18) < 18 and profile.get("weight_kg") is None:
+            context.user_data["pending_patient_age"] = profile
+            await update.message.reply_text(
+                "Thanks. Please also send the child's current weight in kg "
+                "(for example: 16 kg), along with any allergies or other details."
+            )
+            return
+
+        context.user_data.pop("pending_patient_age", None)
+        context.user_data.pop("pending_patient_details", None)
+        response_text = build_symptom_response(pending, profile)
+        log_interaction(user.id, username, original_text, response_text)
+        await send_long_reply(update.message, response_text)
+        return
+
+    if not user_text:
+        await update.message.reply_text("Please describe the symptom you are experiencing.")
+        return
+
+    try:
+        # 1. Screen for urgent warning signs before ordinary matching or AI fallback.
+        emergency_flags = find_red_flags(original_text)
+        if emergency_flags:
+            response_text = (
+                "🚨 URGENT MEDICAL WARNING\n\n"
+                "You mentioned a symptom that can require urgent medical assessment:\n"
+                + "\n".join(f"• {flag}" for flag in emergency_flags)
+                + "\n\nPlease seek immediate assessment at the nearest hospital "
+                  "emergency department. Do not delay care to try an over-the-counter "
+                  "medicine. If the person is in immediate danger, contact local "
+                  "emergency services."
+            )
+            log_interaction(user.id, username, original_text, response_text)
+            await send_long_reply(update.message, response_text)
+            return
+
+        # 2. Match local symptom database first.
+        matched_conditions = find_matched_conditions(original_text)
+
+        if matched_conditions:
+            context.user_data["pending_patient_details"] = matched_conditions
+            response_text = (
+                "I found relevant first-aid guidance and home-care options. Before I "
+                "show medicine guidance, please tell me the patient's age. "
+                "If the patient is under 18, include their current weight in kg.\n\n"
+                "Examples: 32 years; 4 years, 16 kg; or 8 months, 8 kg.\n\n"
+                "Also mention if the patient is pregnant/breastfeeding, has a medicine "
+                "allergy, liver/kidney disease, or has already taken any medicine."
+            )
+        else:
+            # 3. Groq fallback only when local matching has no direct result.
+            groq_reply = await asyncio.to_thread(analyze_with_groq, original_text)
+
+            if groq_reply:
+                response_text = groq_reply
+            else:
+                response_text = (
+                    "I'm sorry you're not feeling well. I couldn't confidently "
+                    "match that description.\n\n"
+                    "Could you describe where you feel discomfort, when it started, "
+                    "and whether it is mild, moderate or severe?\n\n"
+                    "If you have severe symptoms or feel seriously unwell, seek "
+                    "medical attention rather than waiting for a bot response."
+                    + MANDATORY_DISCLAIMER
+                )
+
+        log_interaction(user.id, username, original_text, response_text)
+        await send_long_reply(update.message, response_text)
+
+    except Exception:
+        logging.exception("Error while handling a symptom message")
+        safe_message = (
+            "Sorry, something went wrong while processing your message. "
+            "Please try again. If you may be experiencing an emergency, "
+            "seek urgent medical care now."
+        )
+        try:
+            await update.message.reply_text(safe_message)
+        except Exception:
+            logging.exception("Could not send the error reply")
     if not update.message or not update.message.text:
         return
 

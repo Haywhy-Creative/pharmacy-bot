@@ -786,44 +786,174 @@ def find_matched_conditions(user_text: str) -> list[dict]:
     return matched
 
 
-def build_symptom_response(matched_conditions: list[dict]) -> str:
-    """Build a plain-text Telegram response; no Markdown parsing is required."""
+def parse_patient_details(text: str):
+    """Read patient age and (for children) weight in kg from a Telegram reply."""
+    value = normalize_text(text)
+    age_years = None
+    age_months = None
+    weight_kg = None
+
+    year_match = re.search(r"\b(\d{1,3})\s*(?:years?|yrs?|y)\b", value)
+    month_match = re.search(r"\b(\d{1,2})\s*(?:months?|mos?|mo)\b", value)
+    weight_match = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:kg|kgs|kilograms?)\b", value)
+
+    if year_match:
+        age_years = int(year_match.group(1))
+    elif month_match:
+        age_months = int(month_match.group(1))
+        age_years = age_months / 12
+    else:
+        plain_age = re.fullmatch(r"(?:i am |im |age )?(\d{1,3})", value)
+        if plain_age:
+            age_years = int(plain_age.group(1))
+
+    if weight_match:
+        weight_kg = float(weight_match.group(1))
+
+    safety_text = value
+    safety_concerns = any(term in safety_text for term in (
+        "liver disease", "liver problem", "kidney disease", "kidney problem",
+        "paracetamol allergy", "allergic to paracetamol", "medicine allergy",
+        "drug allergy", "already took paracetamol", "already taken paracetamol",
+        "taking paracetamol", "overdose"
+    ))
+
+    if age_years is None or not 0 <= age_years <= 120:
+        return None
+    if weight_kg is not None and not 0.5 <= weight_kg <= 300:
+        return None
+
+    if age_years < 18 and weight_kg is None:
+        return {"age_years": age_years, "age_months": age_months, "weight_kg": None,
+                "safety_concerns": safety_concerns}
+
+    return {"age_years": age_years, "age_months": age_months, "weight_kg": weight_kg,
+            "safety_concerns": safety_concerns}
+
+
+def pediatric_paracetamol_guidance(profile: dict) -> str | None:
+    """Conservative oral reference: 15 mg/kg every 6 hours, max 60 mg/kg/day.
+
+    Basis: South African National Department of Health paediatric dosing reference
+    and NSW Health paracetamol guideline. Keep the supported age range restricted;
+    do not extrapolate this rule to infants under 3 months or adolescents 12+.
+    """
+    age = profile.get("age_years")
+    weight = profile.get("weight_kg")
+    if (age is None or weight is None or age < 0.25 or age >= 12
+            or profile.get("safety_concerns")):
+        return None
+
+    dose_mg = min(1000, int(round((15 * weight) / 5) * 5))
+    daily_limit_mg = min(4000, int(60 * weight))
+    return (
+        f"Paracetamol weight-based reference: {dose_mg} mg by mouth per dose, "
+        f"every 6 hours only if needed; do not exceed {daily_limit_mg} mg in 24 hours "
+        "or 4 doses, whichever limit is lower. This reference is for children aged "
+        "3 months to under 12 years only. Confirm the exact product strength and "
+        "volume (mL) with its label or a pharmacist; do not guess the liquid volume."
+    )
+
+
+def build_symptom_response(matched_conditions: list[dict], profile: dict | None = None) -> str:
+    """Give first-aid options and home care, avoiding repeated conditions and drugs."""
+    profile = profile or {}
+    age = profile.get("age_years")
+    weight = profile.get("weight_kg")
+    is_child = age is not None and age < 18
+
+    if age is not None:
+        age_text = f"{age:g} years" if age >= 1 else f"{int(round(age * 12))} months"
+        patient_text = f"Patient details: {age_text}"
+        if weight is not None:
+            patient_text += f", {weight:g} kg"
+    else:
+        patient_text = "Patient age/weight not provided."
+
     lines = [
-        "Hello! I hear you. Based on the words you used, these are the symptom "
-        "groups I could identify:",
+        "Hello! Here is first-aid and self-care information based on the symptoms described. "
+        "This is a possible explanation, not a confirmed diagnosis:",
+        patient_text,
         "",
     ]
 
     seen_drugs = set()
+    seen_advice = set()
+    seen_conditions = set()
+    has_paracetamol = False
 
     for item in matched_conditions:
         condition = item.get("condition", "Reported symptoms")
-        lines.append(f"Possible symptom group: {condition}")
+        normalized_condition = normalize_text(condition)
+        if normalized_condition in seen_conditions:
+            continue
+        seen_conditions.add(normalized_condition)
+        lines.append(f"Possible condition or symptom group: {condition}")
 
         drugs = []
         for drug in item.get("otc_drugs", []):
             normalized_drug = normalize_text(drug)
-            if normalized_drug and normalized_drug not in seen_drugs:
-                seen_drugs.add(normalized_drug)
-                drugs.append(drug)
+            if not normalized_drug or normalized_drug in seen_drugs:
+                continue
+            seen_drugs.add(normalized_drug)
+            if "paracetamol" in normalized_drug:
+                has_paracetamol = True
+            if is_child:
+                # Never show an adult-strength dose to a child.
+                drug = re.sub(r"\s*\([^)]*\d+\s*mg[^)]*\)", "", drug, flags=re.I)
+                drug = re.sub(r"\b\d+\s*mg\s*[-–to]+\s*\d+\s*mg\b", "", drug, flags=re.I)
+                drug = re.sub(r"\s{2,}", " ", drug).strip(" ,;-")
+            drugs.append(drug)
 
         if drugs:
-            lines.append("Medicine information to discuss with a pharmacist:")
+            lines.append("\nMedicine options from the symptom guide:")
             lines.extend(f"• {drug}" for drug in drugs)
 
         advice = item.get("advice")
-        if advice:
-            lines.append(f"General self-care information: {advice}")
-
+        normalized_advice = normalize_text(advice) if advice else ""
+        if advice and normalized_advice not in seen_advice:
+            seen_advice.add(normalized_advice)
+            lines.append(f"\nHome care and self-care: {advice}")
         lines.append("")
 
+    if is_child:
+        if has_paracetamol and age is not None and weight is not None:
+            calculated = pediatric_paracetamol_guidance(profile)
+            if calculated:
+                lines.append(calculated)
+            else:
+                lines.append(
+                    "No automatic paracetamol dose has been provided. The patient's age "
+                    "may be outside the supported range, or a safety concern was reported. "
+                    "Ask a pharmacist or doctor before giving it."
+                )
+        else:
+            lines.append(
+                "Child medicine safety: the guide does not contain validated child doses "
+                "for every listed medicine. Do not use adult doses or split adult tablets "
+                "based on guesswork. Confirm the correct product and dose with a pharmacist."
+            )
+        if age < 0.25:
+            lines.append(
+                "A baby younger than 3 months with a fever or illness needs prompt medical "
+                "assessment. Do not use this bot to calculate a medicine dose."
+            )
+    else:
+        lines.append(
+            "For adults, use only the dose explicitly stated in the medicine guide or "
+            "product leaflet. Do not exceed the package maximum, combine products with "
+            "the same active ingredient, or use a medicine that is unsafe for your conditions."
+        )
+
     lines.extend([
-        "These matches are not a diagnosis or a personal prescription. "
-        "Please confirm medicine suitability, dose and interactions with a "
-        "licensed pharmacist or healthcare professional.",
+        "Before taking a medicine, check allergies, pregnancy/breastfeeding, liver or "
+        "kidney disease, stomach ulcers, and other medicines already taken. If any apply, "
+        "ask a pharmacist or doctor first.",
+        "If symptoms persist, return, or worsen, visit a doctor or qualified healthcare "
+        "professional. Seek urgent care immediately for severe symptoms or any emergency "
+        "warning sign.",
         MANDATORY_DISCLAIMER,
     ])
-
     return "\n".join(lines)
 
 
@@ -889,6 +1019,53 @@ async def handle_symptoms(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_text = normalize_text(original_text)
     username = user.username or user.first_name or "Unknown"
 
+    # If the bot has asked for patient details, process that reply before treating
+    # it as a new symptom message.
+    pending = context.user_data.get("pending_patient_details")
+    if pending:
+        saved_age = context.user_data.get("pending_patient_age")
+        if saved_age:
+            weight_match = re.search(
+                r"\b(\d+(?:\.\d+)?)\s*(?:kg|kgs|kilograms?)\b",
+                normalize_text(original_text),
+            )
+            if weight_match:
+                profile = dict(saved_age)
+                profile["weight_kg"] = float(weight_match.group(1))
+                profile["safety_concerns"] = profile.get("safety_concerns", False) or any(
+                    term in normalize_text(original_text) for term in (
+                        "liver disease", "liver problem", "kidney disease", "kidney problem",
+                        "paracetamol allergy", "allergic to paracetamol", "medicine allergy",
+                        "drug allergy", "already took paracetamol", "already taken paracetamol",
+                        "taking paracetamol", "overdose"
+                    )
+                )
+            else:
+                profile = parse_patient_details(original_text)
+        else:
+            profile = parse_patient_details(original_text)
+
+        if profile is None:
+            await update.message.reply_text(
+                "Please send the patient's age. For a child, include their weight in kg. "
+                "Examples: 32 years, or 4 years 16 kg, or 8 months 8 kg."
+            )
+            return
+        if profile.get("age_years", 18) < 18 and profile.get("weight_kg") is None:
+            context.user_data["pending_patient_age"] = profile
+            await update.message.reply_text(
+                "Thanks. Please also send the child's current weight in kg "
+                "(for example: 16 kg)."
+            )
+            return
+
+        context.user_data.pop("pending_patient_age", None)
+        context.user_data.pop("pending_patient_details", None)
+        response_text = build_symptom_response(pending, profile)
+        log_interaction(user.id, username, original_text, response_text)
+        await send_long_reply(update.message, response_text)
+        return
+
     if not user_text:
         await update.message.reply_text("Please describe the symptom you are experiencing.")
         return
@@ -914,7 +1091,15 @@ async def handle_symptoms(update: Update, context: ContextTypes.DEFAULT_TYPE):
         matched_conditions = find_matched_conditions(original_text)
 
         if matched_conditions:
-            response_text = build_symptom_response(matched_conditions)
+            context.user_data["pending_patient_details"] = matched_conditions
+            response_text = (
+                "I found relevant first-aid guidance and home-care options. Before I "
+                "show medicine guidance, please tell me the patient's age. "
+                "If the patient is under 18, include their current weight in kg.\n\n"
+                "Examples: 32 years; 4 years, 16 kg; or 8 months, 8 kg.\n\n"
+                "Also mention if the patient is pregnant/breastfeeding, has a medicine "
+                "allergy, liver/kidney disease, or has already taken any medicine."
+            )
         else:
             # 3. Groq fallback only when local matching has no direct result.
             groq_reply = await asyncio.to_thread(analyze_with_groq, original_text)
@@ -946,6 +1131,13 @@ async def handle_symptoms(update: Update, context: ContextTypes.DEFAULT_TYPE):
             await update.message.reply_text(safe_message)
         except Exception:
             logging.exception("Could not send the error reply")
+
+
+async def cancel_pending(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    context.user_data.pop("pending_patient_details", None)
+    context.user_data.pop("pending_patient_age", None)
+    if update.message:
+        await update.message.reply_text("Okay. I have cancelled the pending medicine guidance. Tell me your symptoms whenever you're ready.")
 
 
 async def error_handler(update: object, context: ContextTypes.DEFAULT_TYPE):
@@ -1003,6 +1195,7 @@ if __name__ == "__main__":
     )
 
     app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("cancel", cancel_pending))
     app.add_handler(
         MessageHandler(filters.TEXT & ~filters.COMMAND, handle_symptoms)
     )

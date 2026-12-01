@@ -588,10 +588,9 @@ SYMPTOM_DB = {
 }
 
 MANDATORY_DISCLAIMER = (
-    "\n\nA friendly note from your pharmacy assistant: I provide general "
-    "health information, not a diagnosis or a personal prescription. "
-    "If symptoms persist or worsen, please visit a licensed pharmacist "
-    "or healthcare provider."
+    "\n\nNote: This is general pharmacy guidance to help ease symptoms "
+    "safely. If symptoms last, worsen, or concern you, please speak with "
+    "a licensed pharmacist or doctor."
 )
 
 
@@ -870,11 +869,11 @@ def build_symptom_response(matched_conditions: list[dict], profile: dict | None 
         patient_text = "Patient age/weight not provided."
 
     lines = [
-        "Hello! Here is first-aid and self-care information based on the symptoms described. "
-        "This is a possible explanation, not a confirmed diagnosis:",
-        patient_text,
-        "",
-    ]
+    "Hello! Based on what you shared, here are practical first-aid options "
+    "and home-care steps you can use for relief right now:",
+    patient_text,
+    "",
+]
 
     seen_drugs = set()
     seen_advice = set()
